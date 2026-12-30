@@ -78,6 +78,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- 1. HERO -->
 <section class="hero">
+  <img class="hero-bgmark" src="img/simbolo.png" alt="" aria-hidden="true" width="131" height="130">
   <div class="wrap">
     <div class="hero-copy">
       <p class="status js-status" data-state="open" aria-live="polite"><i></i><span class="js-status-text">Atendimento aberto agora</span></p>
@@ -92,13 +93,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li><svg><use href="#i-check"/></svg>Médicos com CRM ativo</li>
         <li><svg><use href="#i-check"/></svg>Das 7h às 22h</li>
       </ul>
-      <p class="tagline">Atenção, acolhimento e cuidado. Seu lugar é na cama, não na sala de espera.</p>
+      <p class="tagline">Atenção, acolhimento e cuidado.</p>
     </div>
     <div class="hero-img">
       <img id="mock" src="img/hero-seudragora.webp" srcset="img/hero-seudragora-600.webp 600w, img/hero-seudragora.webp 990w" sizes="(max-width: 899px) 260px, 495px" alt="Paciente sorrindo após a consulta" width="990" height="1000" decoding="async">
+      <div class="hero-chip hero-chip--1"><svg><use href="#i-shield"/></svg>Médicos com CRM ativo</div>
+      <div class="hero-chip hero-chip--2"><b>R$ 49</b> · Pix ou cartão</div>
     </div>
   </div>
 </section>
+
+<div class="marquee marquee--soft" aria-hidden="true"><div><span>Sem sala de espera</span><b>✦</b><span>Por vídeo</span><b>✦</b><span>R$ 49</span><b>✦</b><span>Das 7h às 22h</span><b>✦</b><span>Sem mensalidade</span><b>✦</b><span>Para todo o Brasil</span><b>✦</b><span>Sem sala de espera</span><b>✦</b><span>Por vídeo</span><b>✦</b><span>R$ 49</span><b>✦</b><span>Das 7h às 22h</span><b>✦</b><span>Sem mensalidade</span><b>✦</b><span>Para todo o Brasil</span><b>✦</b></div></div>
 
 <!-- 2. COMO FUNCIONA -->
 <section class="sec" id="como-funciona">
@@ -117,6 +122,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </div>
     <a class="help js-whatsapp" data-cta="whatsapp_cadastro" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg><span><b>Travou no cadastro?</b> Fale com a gente no WhatsApp</span></a>
+  </div>
+</section>
+
+<!-- 2b. MARCA + OFERTA -->
+<section class="sec sec--tight brandoffer">
+  <div class="wrap">
+    <div class="bo">
+      <div class="bo-brand rv">
+        <p class="bo-big">Seu lugar é na <em>cama</em>, não na sala de espera.</p>
+        <img class="bo-person" src="img/hero-seudragora-600.webp" alt="" aria-hidden="true" width="600" height="606" loading="lazy" decoding="async">
+      </div>
+      <div class="bo-card rv">
+        <span class="eyebrow">Consulta avulsa</span>
+        <div class="bo-price"><small>R$</small>49<span>por consulta</span></div>
+        <p class="bo-sub">Sem mensalidade e sem plano de saúde.</p>
+        <ul class="bo-list">
+          <li><svg><use href="#i-check"/></svg>Clínico geral por vídeo</li>
+          <li><svg><use href="#i-check"/></svg>Das 7h às 22h, todos os dias</li>
+          <li><svg><use href="#i-check"/></svg>Pix ou cartão</li>
+          <li><svg><use href="#i-check"/></svg>Médicos com CRM ativo</li>
+        </ul>
+        <a href="https://seudragora.agendar.cc/#/agendamentos/pronto-atendimento/entrar" class="btn btn--cta btn--block" data-platform data-consulta data-cta="oferta">Quero me consultar agora <svg><use href="#i-arrow"/></svg></a>
+        <p class="bo-need">Você vai precisar do CPF e de um e-mail.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -153,17 +183,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <section class="sec" id="quando-procurar">
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">Quando procurar</span><h2>Para o que você pode chamar o médico</h2></div>
-    <figure class="band-img rv"><img src="img/banco/mae-filha-tablet-800.webp" srcset="img/banco/mae-filha-tablet-800.webp 800w, img/banco/mae-filha-tablet-1200.webp 1200w" sizes="(max-width: 1080px) 92vw, 1040px" alt="Mãe e filha no sofá de casa, diante de um tablet" width="1200" height="800" loading="lazy" decoding="async"></figure>
-    <div class="cases">
-      <div class="case"><svg><use href="#i-cough"/></svg>Gripe, tosse e dor de garganta</div>
-      <div class="case"><svg><use href="#i-thermo"/></svg>Febre e dor de cabeça</div>
-      <div class="case"><svg><use href="#i-stomach"/></svg>Enjoo, vômito ou diarreia</div>
-      <div class="case"><svg><use href="#i-rx"/></svg>Dúvidas sobre um tratamento</div>
-      <div class="case"><svg><use href="#i-lab"/></svg>Dúvida sobre resultado de exame</div>
-      <div class="case"><svg><use href="#i-plane"/></svg>Mal-estar em viagem</div>
-      <div class="case"><svg><use href="#i-kid"/></svg>Seu filho com febre ou mal-estar</div>
-      <div class="case"><svg><use href="#i-clock"/></svg>Aquele sintoma que você vem adiando</div>
+    <div class="pcards">
+      <figure class="pcard rv"><img src="img/banco/gripe-sofa-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"><figcaption>Gripe, tosse e dor de garganta</figcaption></figure>
+      <figure class="pcard rv"><img src="img/banco/febre-termometro-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"><figcaption>Febre e dor de cabeça</figcaption></figure>
+      <figure class="pcard rv"><img src="img/banco/mae-filho-febre-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"><figcaption>Seu filho com febre ou mal-estar</figcaption></figure>
+      <figure class="pcard rv"><img src="img/banco/homem-manta-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"><figcaption>Aquele sintoma que você vem adiando</figcaption></figure>
     </div>
+    <ul class="chips">
+      <li><svg><use href="#i-stomach"/></svg>Enjoo, vômito ou diarreia</li>
+      <li><svg><use href="#i-rx"/></svg>Dúvidas sobre um tratamento</li>
+      <li><svg><use href="#i-lab"/></svg>Dúvida sobre resultado de exame</li>
+      <li><svg><use href="#i-plane"/></svg>Mal-estar em viagem</li>
+    </ul>
     <p class="note">O médico avalia se o seu caso pode ser resolvido online. Se precisar de atendimento presencial, ele orienta para onde ir. Nenhum documento é emitido automaticamente: tudo depende da avaliação médica.</p>
   </div>
 </section>

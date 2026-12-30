@@ -439,3 +439,56 @@ html,body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.split-img img,.band-img img,.hero-img img#mock{animation:none!important}}
 .split .steps{grid-template-columns:1fr!important}
 .split .btn{font-size:16px;padding-left:22px;padding-right:22px}
+
+/* ===== 30/12 v2: estética mais rica ===== */
+/* hero: degradê mais profundo, símbolo gigante, selos flutuando */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#6B1A8C 0%,transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(2,189,162,.22) 0%,transparent 60%),linear-gradient(160deg,var(--purple) 0%,var(--purple-dark) 60%,var(--plum) 100%)}
+.hero-bgmark{position:absolute;right:-120px;top:-60px;width:620px;height:auto;opacity:.07;pointer-events:none;filter:brightness(2) grayscale(1);transform:rotate(-8deg)}
+@media(max-width:899px){.hero-bgmark{width:340px;right:-110px;top:-30px}}
+.hero-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;color:var(--text);border-radius:16px;padding:10px 14px;font:600 13px var(--fd);box-shadow:0 18px 40px -16px rgba(20,5,40,.55);animation:chip 7s ease-in-out infinite}
+.hero-chip svg{width:18px;height:18px;color:var(--teal-dark)}
+.hero-chip b{color:var(--cta)}
+.hero-chip--1{left:-8px;top:30%}
+.hero-chip--2{right:-8px;top:58%;animation-delay:-3.5s}
+@keyframes chip{50%{transform:translateY(-8px)}}
+@media(max-width:899px){.hero-chip{font-size:12px;padding:8px 11px}.hero-chip--1{left:-18px;top:34%}.hero-chip--2{right:-18px;top:64%}}
+/* faixa de benefícios lenta */
+.marquee--soft{background:var(--teal);padding:12px 0}
+.marquee--soft div{color:var(--plum);animation-duration:48s;font-weight:700}
+.marquee--soft b{color:#fff}
+/* passos com números grandes */
+.split .step b{width:auto;height:auto;background:none;color:var(--teal);font:900 34px/1 var(--fd);min-width:30px;border-radius:0}
+/* marca + oferta */
+.bo{display:grid;gap:18px}
+.bo-brand{position:relative;background:linear-gradient(150deg,#1FD3B8,var(--teal) 55%,var(--teal-dark));border-radius:var(--r2);min-height:340px;overflow:hidden;padding:30px 24px}
+.bo-big{position:relative;z-index:2;margin:0;font:900 clamp(34px,9vw,64px)/.98 var(--fd);letter-spacing:-.02em;color:var(--plum);max-width:60%}
+.bo-big em{font-style:normal;color:#fff}
+.bo-person{position:absolute;right:-30px;bottom:0;width:62%;max-width:380px;height:auto;filter:drop-shadow(0 20px 30px rgba(20,5,40,.3))}
+.bo-card{background:#fff;border-radius:var(--r2);padding:26px 24px;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(72,10,96,.55)}
+.bo-price{display:flex;align-items:baseline;gap:6px;font:900 64px/1 var(--fd);color:var(--purple);margin:8px 0 4px}
+.bo-price small{font-size:26px}
+.bo-price span{font:600 15px var(--fd);color:var(--soft);margin-left:6px}
+.bo-sub{font-size:15px;margin-bottom:14px}
+.bo-list{display:grid;gap:8px;margin-bottom:20px}
+.bo-list li{display:flex;gap:10px;align-items:center;color:var(--text);font-weight:600;font-size:15px}
+.bo-list svg{width:20px;height:20px;padding:3px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);flex:none}
+.bo-need{font-size:13px;text-align:center;margin-top:10px}
+.bo .btn{white-space:normal}
+@media(min-width:900px){.bo{grid-template-columns:1.6fr 1fr;align-items:stretch}.bo-brand{min-height:440px;padding:48px}.bo-card{padding:36px 32px;display:flex;flex-direction:column;justify-content:center}}
+/* quando procurar: cards com foto + chips */
+.pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pcard{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--plum)}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.pcard::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(42,4,56,.92))}
+.pcard figcaption{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;color:#fff;font:700 15px/1.25 var(--fd)}
+@media(hover:hover){.pcard:hover img{transform:scale(1.06)}}
+@media(min-width:800px){.pcards{grid-template-columns:repeat(4,1fr)}.pcard figcaption{font-size:17px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.chips li{display:flex;align-items:center;gap:8px;background:var(--lilac);color:var(--text);border-radius:999px;padding:10px 14px;font-weight:600;font-size:14px}
+.chips svg{width:20px;height:20px;color:var(--purple)}
+/* seções roxas: cards brancos e sombras suaves */
+.sec--purple .doc-tag{background:#fff;color:var(--purple)}
+.review,.guar li,.case{box-shadow:0 20px 40px -32px rgba(72,10,96,.45)}
+@media(prefers-reduced-motion:reduce){.hero-chip,.marquee div{animation:none!important}}
+.bo-big{max-width:58%}
+@media(min-width:900px){.bo-big{font-size:clamp(44px,4.6vw,60px);max-width:62%}}
