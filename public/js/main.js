@@ -10,7 +10,7 @@ var AVALIACOES = [
   { nome: 'Nina Mesquita', estrelas: 5, texto: 'Fui muito bem atendida.\nAtendimento rápido e eficiente' },
   { nome: 'Pitty Rodrigues', estrelas: 5, texto: 'O médico foi muito atencioso, tirou minhas dúvidas e resolveu tudo rapidamente. Obrigado pelo cuidado e pela atenção. Recomendo! 😊' },
   { nome: 'Julio Cesar', estrelas: 5, texto: 'Experiência muito boa.\nAtendimento excelente e humanizado.\nSuper aprovado' },
-  { nome: 'Juciara Mendes', estrelas: 5, texto: 'Super recomendo.\nGostei muito do atendimento,da consulta.\nO médico bem atencioso e passou vários exames.Coisa que hoje é difícil de encontrar nas consultas que vamos.' }
+  { nome: 'Itaneide Matias', estrelas: 5, texto: 'Atendimento de excelência, profissionais altamente qualificados, super recomendo' }
 ];
 var WHATSAPP_URL = 'https://api.whatsapp.com/send/?phone=558440420431&text&type=phone_number&app_absent=0';
 
