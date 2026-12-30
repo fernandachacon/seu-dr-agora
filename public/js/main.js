@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // repassa as UTMs da campanha para a plataforma (antes do #)
   var params = new URLSearchParams(window.location.search);
   var utms = new URLSearchParams();
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(function (key) {
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(function (key) {
     if (params.get(key)) utms.set(key, params.get(key));
   });
   if (utms.toString()) {
