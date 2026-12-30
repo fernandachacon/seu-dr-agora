@@ -371,3 +371,20 @@ html,body{overflow-x:hidden}
 .gbox{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto;min-height:64px;padding:16px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;color:var(--text);font-size:14.5px;line-height:1.35;box-shadow:0 8px 24px -16px rgba(72,10,96,.4)}
 .gbox svg{width:34px;height:34px;flex:none}
 .gbox b{display:block;font-size:16px;color:var(--purple)}
+/* 30/12: avaliações do Google em cards */
+.rsum{display:flex;flex-direction:column;align-items:center;gap:2px;margin:-8px auto 20px;text-align:center;color:var(--text)}
+.rsum .st{color:#F5A623;font-size:22px;letter-spacing:3px;line-height:1}
+.rsum b{font-size:16px}
+.rsum small{font-size:12px;color:var(--soft)}
+.reviews{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:0 -20px 16px;scrollbar-width:none;outline-offset:4px}
+.reviews::-webkit-scrollbar{display:none}
+.review{flex:0 0 82%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:10px}
+.review .st{font-size:18px;line-height:1}
+.review blockquote{margin:0;white-space:pre-line;line-height:1.5;flex:1}
+.review figcaption b{display:block;color:var(--text)}
+.review figcaption small{margin-top:2px}
+@media(min-width:800px){.reviews{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;padding:0;margin:0 0 20px}.review{flex:none}}
+.hero .tagline{margin-top:22px}
+.reviews{scroll-padding:0 20px}
+.review{min-height:0}
+@media(min-width:560px) and (max-width:799px){.review{flex-basis:46%}}

@@ -4,6 +4,14 @@
 var CONSULTA_URL = 'https://seudragora.agendar.cc/#/agendamentos/pronto-atendimento/entrar';
 // Horário de atendimento (America/Fortaleza): das 7h às 22h
 var HORA_ABRE = 7, HORA_FECHA = 22;
+// Avaliações do Google exibidas na seção #avaliacoes (texto exatamente como no Google; sem data relativa).
+// Card só aparece se o texto estiver preenchido.
+var AVALIACOES = [
+  { nome: 'Nina Mesquita', estrelas: 5, texto: 'Fui muito bem atendida.\nAtendimento rápido e eficiente' },
+  { nome: 'Pitty Rodrigues', estrelas: 5, texto: 'O médico foi muito atencioso, tirou minhas dúvidas e resolveu tudo rapidamente. Obrigado pelo cuidado e pela atenção. Recomendo! 😊' },
+  { nome: 'Julio Cesar', estrelas: 5, texto: 'Experiência muito boa.\nAtendimento excelente e humanizado.\nSuper aprovado' },
+  { nome: 'Juciara Mendes', estrelas: 5, texto: 'Super recomendo.\nGostei muito do atendimento,da consulta.\nO médico bem atencioso e passou vários exames.Coisa que hoje é difícil de encontrar nas consultas que vamos.' }
+];
 var WHATSAPP_URL = 'https://api.whatsapp.com/send/?phone=558440420431&text&type=phone_number&app_absent=0';
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -63,7 +71,26 @@ document.addEventListener('DOMContentLoaded', function () {
     var t = el.querySelector('.js-status-text');
     if (t) t.textContent = aberto ? 'Atendimento aberto agora' : 'Abrimos às 7h';
   });
+  document.querySelectorAll('.js-h1-when').forEach(function (el) { el.textContent = aberto ? 'hoje' : 'a partir das 7h'; });
   document.querySelectorAll('.js-closed-alt').forEach(function (el) { el.hidden = aberto; });
+
+  // cards de avaliação
+  var lista = document.getElementById('reviews-list');
+  if (lista) {
+    AVALIACOES.forEach(function (a) {
+      if (!a.texto || a.texto.indexOf('[COLAR') !== -1) return;
+      var card = document.createElement('figure'); card.className = 'review';
+      var st = document.createElement('div'); st.className = 'st'; st.setAttribute('role', 'img');
+      st.setAttribute('aria-label', a.estrelas + ' de 5 estrelas'); st.textContent = '★★★★★'.slice(0, a.estrelas);
+      var q = document.createElement('blockquote'); q.textContent = a.texto;
+      var cap = document.createElement('figcaption');
+      var n = document.createElement('b'); n.textContent = a.nome;
+      var o = document.createElement('small'); o.textContent = 'Avaliação no Google';
+      cap.appendChild(n); cap.appendChild(o);
+      card.appendChild(st); card.appendChild(q); card.appendChild(cap); lista.appendChild(card);
+    });
+    if (!lista.children.length) lista.hidden = true;
+  }
 
   // WhatsApp
   document.querySelectorAll('.js-whatsapp').forEach(function (link) {
