@@ -65,23 +65,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   document.querySelectorAll('.js-closed-alt').forEach(function (el) { el.hidden = aberto; });
 
-  // avaliações: o widget Elfsight só carrega quando a seção se aproxima da tela
-  var rev = document.getElementById('avaliacoes');
-  if (rev) {
-    var loadElfsight = function () {
-      if (document.getElementById('elfsight-js')) return;
-      var sc = document.createElement('script');
-      sc.id = 'elfsight-js'; sc.async = true; sc.src = 'https://static.elfsight.com/platform/platform.js';
-      document.body.appendChild(sc);
-    };
-    if ('IntersectionObserver' in window) {
-      var rio = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { loadElfsight(); rio.disconnect(); }
-      }, { rootMargin: '600px 0px' });
-      rio.observe(rev);
-    } else { loadElfsight(); }
-  }
-
   // WhatsApp
   document.querySelectorAll('.js-whatsapp').forEach(function (link) {
     if (WHATSAPP_URL) {
@@ -101,6 +84,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var event = 'clique_consulta';
       if (where.indexOf('whatsapp') === 0) event = 'clique_whatsapp';
       if (where === 'instagram') event = 'clique_instagram';
+      if (where === 'avaliacoes_google') event = 'clique_avaliacoes';
       window.dataLayer.push({ event: event, cta_posicao: where });
     });
   });

@@ -361,3 +361,13 @@ body{font-size:16px}
 html,body{overflow-x:hidden}
 .closed-alt a{padding:6px 0}
 @media(max-width:380px){.btn{font-size:16px;padding-left:18px;padding-right:18px}.btn svg{width:18px;height:18px}.hero h1{font-size:27px}}
+/* avaliações: link para o perfil do Google (Elfsight gratuito parava de exibir) */
+.reviews:empty{display:none}
+.reviews{display:grid;gap:12px;margin-bottom:16px}
+@media(min-width:800px){.reviews{grid-template-columns:repeat(3,1fr)}}
+.review{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;color:var(--text)}
+.review .st{color:#F5A623;letter-spacing:2px}
+.review small{display:block;margin-top:8px;color:var(--soft)}
+.gbox{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto;min-height:64px;padding:16px 18px;background:#fff;border:1.5px solid var(--line);border-radius:16px;color:var(--text);font-size:14.5px;line-height:1.35;box-shadow:0 8px 24px -16px rgba(72,10,96,.4)}
+.gbox svg{width:34px;height:34px;flex:none}
+.gbox b{display:block;font-size:16px;color:var(--purple)}
