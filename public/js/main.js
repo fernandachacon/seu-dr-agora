@@ -1,4 +1,9 @@
 // WhatsApp oficial (84) 4042-0431, link enviado pelo gerente em 17/11/2026
+// Destino de TODOS os botões de consulta (topo, hero, passos, garantia, final, barra_mobile).
+// Para reverter, troque por: 'https://seudragora.agendar.cc/#/login'
+var CONSULTA_URL = 'https://seudragora.agendar.cc/#/agendamentos/pronto-atendimento/entrar';
+// Horário de atendimento (America/Fortaleza): das 7h às 22h
+var HORA_ABRE = 7, HORA_FECHA = 22;
 var WHATSAPP_URL = 'https://api.whatsapp.com/send/?phone=558440420431&text&type=phone_number&app_absent=0';
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -20,7 +25,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // repassa as UTMs da campanha para a plataforma (antes do #/login)
+  // botões de consulta apontam para a constante (Entrar/Área do paciente seguem em #/login)
+  document.querySelectorAll('[data-consulta]').forEach(function (link) { link.href = CONSULTA_URL; });
+
+  // repassa as UTMs da campanha para a plataforma (antes do #)
   var params = new URLSearchParams(window.location.search);
   var utms = new URLSearchParams();
   ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(function (key) {
@@ -40,6 +48,38 @@ document.addEventListener('DOMContentLoaded', function () {
   var h1 = document.querySelector('[data-h1-meta]');
   if (h1 && /^(meta|facebook|fb|instagram|ig)/.test(source)) {
     h1.innerHTML = h1.getAttribute('data-h1-meta');
+  }
+
+  // status do atendimento pelo horário de Fortaleza (teste: ?hora=23)
+  var hora = parseInt(params.get('hora'), 10);
+  if (isNaN(hora)) {
+    try {
+      hora = parseInt(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Fortaleza', hour: '2-digit', hourCycle: 'h23' }).format(new Date()), 10);
+    } catch (e) { hora = new Date().getHours(); }
+  }
+  var aberto = hora >= HORA_ABRE && hora < HORA_FECHA;
+  document.querySelectorAll('.js-status').forEach(function (el) {
+    el.setAttribute('data-state', aberto ? 'open' : 'closed');
+    var t = el.querySelector('.js-status-text');
+    if (t) t.textContent = aberto ? 'Atendimento aberto agora' : 'Abrimos às 7h';
+  });
+  document.querySelectorAll('.js-closed-alt').forEach(function (el) { el.hidden = aberto; });
+
+  // avaliações: o widget Elfsight só carrega quando a seção se aproxima da tela
+  var rev = document.getElementById('avaliacoes');
+  if (rev) {
+    var loadElfsight = function () {
+      if (document.getElementById('elfsight-js')) return;
+      var sc = document.createElement('script');
+      sc.id = 'elfsight-js'; sc.async = true; sc.src = 'https://static.elfsight.com/platform/platform.js';
+      document.body.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) {
+      var rio = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { loadElfsight(); rio.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      rio.observe(rev);
+    } else { loadElfsight(); }
   }
 
   // WhatsApp
@@ -95,23 +135,15 @@ document.addEventListener('DOMContentLoaded', function () {
   if (year) year.textContent = new Date().getFullYear();
 });
 
-// ===== efeitos de navegação =====
+// ===== efeitos de navegação (suaves, sem blur) =====
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
-  document.querySelectorAll('.steps,.cases,.cards,.guar').forEach(function(g){[].forEach.call(g.querySelectorAll('.rv'),function(el,i){el.style.transitionDelay=(i*.08)+'s'})});
-  var pg=document.getElementById('prog'),wd=document.getElementById('words'),zm=document.getElementById('zoom'),ws=[];
-  if(wd){wd.innerHTML=wd.textContent.split(' ').map(function(w){return '<span>'+w+'</span>'}).join(' ');ws=wd.querySelectorAll('span')}
-  function sc(){
-    var y=scrollY;pg.style.transform='scaleX('+(y/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')';
-    if(reduce)return;
-    if(wd){var r=wd.getBoundingClientRect(),t=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));var n=Math.round(t*ws.length);ws.forEach(function(s,i){s.classList.toggle('on',i<n)})}
-    if(zm){var z=zm.getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight-z.top)/(innerHeight*.9)));zm.style.transform='scale('+(.85+.15*q)+')'}
+  var els=document.querySelectorAll('.rv');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -4% 0px'});
+    els.forEach(function(el){io.observe(el)});
   }
-  addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
-  var m=document.getElementById('mock');
-  if(false&&m&&matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
-    addEventListener('mousemove',function(e){if(scrollY>innerHeight)return;var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;m.style.transform='rotateY('+x*14+'deg) rotateX('+(-y*10)+'deg)'});
-  }
+  var pg=document.getElementById('prog');
+  if(pg){var sc=function(){pg.style.transform='scaleX('+(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'};addEventListener('scroll',sc,{passive:true});sc();}
 })();
