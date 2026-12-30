@@ -388,3 +388,54 @@ html,body{overflow-x:hidden}
 .reviews{scroll-padding:0 20px}
 .review{min-height:0}
 @media(min-width:560px) and (max-width:799px){.review{flex-basis:46%}}
+
+/* ===== 30/12/2026: visual inspirado em referência (ritmo de blocos, cantos 24px, fotos, animações calmas) ===== */
+:root{--r2:24px}
+.sec--purple{background:linear-gradient(160deg,var(--purple),var(--plum));color:#E9E2F3}
+.sec--purple h2{color:#fff}.sec--purple .eyebrow{color:var(--teal)}
+.sec--purple .doc-tag{background:rgba(255,255,255,.1);color:#fff}
+.sec--purple .doc video{box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+/* botão: seta dentro de círculo branco */
+.btn--cta svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#fff;color:var(--cta);margin-right:-14px;transition:transform .3s ease}
+.btn--cta:hover svg{transform:translateX(3px)}
+.btn--sm svg{display:none}
+/* hero: foto maior, sem arco tracejado, flutuar suave */
+.hero-img::after{display:none}
+.hero-img::before{border-radius:var(--r2) var(--r2) 0 0;inset:10% 4% 0;opacity:.95}
+@media(min-width:900px){.hero-img img#mock{animation:floatsoft 9s ease-in-out infinite}}
+@keyframes floatsoft{50%{transform:translateY(-8px)}}
+@media(max-width:899px){
+  .hero-img{display:flex;max-width:280px;margin:20px auto 0;justify-content:flex-end}
+  .hero-img::before{inset:14% 6% 0}
+  .hero-img img#mock{width:112%;margin-bottom:-22px}
+}
+/* painel dividido (Como funciona) */
+.split{display:grid;background:var(--plum);border-radius:var(--r2);overflow:hidden;color:#E9E2F3;box-shadow:0 40px 80px -50px rgba(42,4,56,.7)}
+.split-img{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--purple)}
+.split-img img:first-child{width:100%;height:100%;object-fit:cover;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.split-mark{position:absolute;right:14px;bottom:14px;width:54px;height:auto;opacity:.95;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.split-body{padding:26px 22px 28px}
+.split-body h2{color:#fff;font-size:clamp(24px,5.6vw,34px);margin:6px 0 18px}
+.split-body .eyebrow{color:var(--teal)}
+.split .steps{gap:10px;margin-bottom:22px}
+.split .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;flex-direction:row}
+.split .step b{background:var(--teal);color:var(--plum)}
+.split .step h3{color:#fff;font-size:17px}
+.split .step p{color:#d9cfe7;font-size:14.5px}
+.split .btn{width:100%;white-space:normal}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr}.split-img{aspect-ratio:auto;min-height:100%}.split-body{padding:44px 40px}.split .btn{width:auto}}
+/* foto de apoio (Quando procurar) */
+.band-img{margin:0 0 18px;border-radius:var(--r2);overflow:hidden;aspect-ratio:16/8}
+.band-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kenburns 26s ease-in-out infinite alternate}
+@media(min-width:900px){.band-img{aspect-ratio:16/5}}
+/* cantos maiores e cards mais leves */
+.case,.guar li,.review,.gbox,.help,.alert{border-radius:18px}
+.doc video{border-radius:var(--r2)}
+.case{transition:border-color .3s,transform .3s}
+@media(hover:hover){.case:hover,.review:hover{border-color:var(--teal);transform:translateY(-3px)}}
+/* entrada um pouco mais suave */
+.rv{transition:opacity .6s ease-out,transform .6s ease-out}
+@media(prefers-reduced-motion:reduce){.split-img img,.band-img img,.hero-img img#mock{animation:none!important}}
+.split .steps{grid-template-columns:1fr!important}
+.split .btn{font-size:16px;padding-left:22px;padding-right:22px}
